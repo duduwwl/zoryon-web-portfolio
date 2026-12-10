@@ -22,12 +22,12 @@
   --t-display: clamp(3.5rem, 2.2rem + 5.4vw, 5rem);
 
   --margem: 32px;
-  --entre-secoes: clamp(120px, 14vw, 240px);
+  --entre-secoes: clamp(88px, 8vw, 140px);
   --raio: 0px;
 }
 
 @media (max-width: 760px) {
-  :root { --margem: 20px; --entre-secoes: 96px; }
+  :root { --margem: 20px; --entre-secoes: 72px; }
 }
 
 * { box-sizing: border-box; }
@@ -212,6 +212,14 @@ h1, h2, h3 {
   z-index: 5;
 }
 
+.hero-nucleo::before {
+  content: '';
+  position: absolute;
+  inset: -12% -22%;
+  background: radial-gradient(ellipse at center, var(--bg) 42%, transparent 78%);
+  z-index: -1;
+}
+
 .hero-nucleo {
   position: relative;
   z-index: 6;
@@ -240,16 +248,18 @@ h1, h2, h3 {
 }
 
 @media (max-width: 760px) {
-  .anel { --rx: 52vw; --ry: 27vh; --escala: 0.6; }
-  .anel-quadro:nth-child(n + 13) { display: none; }
+  .anel { --rx: 56vw; --ry: 30vh; --escala: 0.52; }
+  .anel-quadro:nth-child(n + 11) { display: none; }
   .hero { min-height: 88svh; }
+  .hero h1 { font-size: clamp(2.5rem, 11vw, 3.25rem); }
+  .hero-nucleo::before { inset: -10% -30%; }
 }
 
 /* ---------- Trabalho: uma tela, duas vizinhas ---------- */
 
-.trabalho { display: grid; gap: var(--entre-secoes); }
+.trabalho { display: grid; gap: clamp(64px, 6vw, 96px); }
 
-.faixa { display: grid; gap: 26px; }
+.faixa { display: grid; gap: 20px; }
 
 .faixa-telas {
   display: flex;
@@ -288,8 +298,10 @@ h1, h2, h3 {
   .faixa-telas { padding-inline: 11%; gap: 10px; }
   .faixa-telas img { flex-basis: 78%; width: 78%; aspect-ratio: 4 / 5; }
   .faixa-fatos { grid-template-columns: 1fr 1fr; }
-  .faixa-fatos .nome { grid-column: 1 / span 1; }
-  .faixa-fatos .cidade { grid-column: 2 / span 1; }
+  .faixa-fatos { gap: 10px 20px; }
+  .faixa-fatos .nome { grid-column: 1 / span 2; }
+  .faixa-fatos .cidade { grid-column: 1 / span 2; }
+  .faixa-fatos .links { grid-auto-flow: column; justify-content: start; gap: 24px; }
   .faixa-fatos .endereco { grid-column: 1 / span 2; }
   .faixa-fatos .links { grid-column: 1 / span 2; }
 }
