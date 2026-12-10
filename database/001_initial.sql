@@ -40,13 +40,14 @@ INSERT INTO public.portfolio_projects (
   slug, title, category, description, kind, cover_path, cover_alt,
   cover_position, external_url, display_order
 ) VALUES
-  ('wl-streetwear', 'WL Streetwear', 'Loja virtual · moda urbana', 'Uma loja para explorar a coleção, conhecer cada peça e percorrer a compra sem perder a força visual da marca.', 'conceptual', '/originais/wl-streetwear/assets/images/tee-blue-graffiti-blue.webp', 'Camiseta gráfica WL Streetwear em fundo azul', 'center', NULL, 1),
-  ('casa-dos-fios', 'Mundix Aviamentos', 'Loja virtual · aviamentos', 'Fios, linhas e cores organizados em uma loja digital que dá espaço ao produto e facilita a escolha.', 'real', '/project-previews/casa-dos-fios.webp', 'Página inicial da loja Mundix Aviamentos', NULL, NULL, 2),
-  ('pizza-lavras', 'Pizza Lavras', 'Cardápio digital · gastronomia', 'Sabores e caminhos de pedido apresentados de forma direta, com a energia visual de uma pizzaria.', 'conceptual', '/project-previews/pizza-lavras.webp', 'Página inicial da Pizza Lavras', NULL, NULL, 3),
-  ('aurele', 'Auréle', 'Loja virtual · moda feminina', 'Uma experiência editorial que aproxima a coleção do olhar e deixa a navegação respirar.', 'conceptual', '/project-previews/aurele.webp', 'Página inicial da loja Auréle', NULL, NULL, 4),
-  ('hamburgueria-do-gordao', 'Hamburgueria Na Brasa', 'Cardápio digital · gastronomia', 'Um cardápio com personalidade para encontrar combinações e seguir até o pedido.', 'conceptual', '/project-previews/hamburgueria-do-gordao.webp', 'Página inicial da Hamburgueria Na Brasa', NULL, NULL, 5),
-  ('serra-alta-imoveis', 'Serra Alta Imóveis', 'Site imobiliário · imóveis', 'Busca, imóveis em destaque e contato reunidos numa apresentação clara para quem procura um novo lugar.', 'conceptual', '/project-previews/serra-alta-imoveis.webp', 'Página inicial da Serra Alta Imóveis', NULL, NULL, 6),
-  ('orale-odontologia', 'Oracle Odontologia', 'Site institucional · saúde', 'Tratamentos, cuidado e agendamento organizados para quem quer entender o atendimento antes de entrar em contato.', 'conceptual', '/project-previews/orale-odontologia.webp', 'Página inicial da Oracle Odontologia', NULL, NULL, 7),
-  ('love-pets', 'Love Pets', 'Site institucional · pet shop', 'Banho, tosa, produtos e agendamento reunidos em uma experiência acolhedora para a Love Pets, em Lavras.', 'real', '/project-previews/love-pets.png', 'Página inicial do site Love Pets', NULL, 'https://lovepets.app.br/', 8),
-  ('marcio-felipe-arquitetura', 'Márcio Felipe Arquitetura', 'Site institucional · arquitetura', 'Projetos de arquitetura e interiores, serviços e contato apresentados em uma experiência editorial.', 'real', '/project-previews/marcio-felipe-arquitetura.jpg', 'Página inicial do site Márcio Felipe Arquitetura', NULL, 'https://marciofelipearquitetura.com.br/', 9)
+  ('casa-dos-fios', 'Mundix Aviamentos', 'Loja virtual · aviamentos', 'Fios, linhas e cores organizados em uma loja digital que dá espaço ao produto e facilita a escolha.', 'real', '/project-previews/casa-dos-fios.webp', 'Página inicial da loja Mundix Aviamentos', NULL, NULL, 1),
+  ('love-pets', 'Love Pets', 'Site institucional · pet shop', 'Banho, tosa, produtos e agendamento reunidos em uma experiência acolhedora para a Love Pets, em Lavras.', 'real', '/project-previews/love-pets.png', 'Página inicial do site Love Pets', NULL, 'https://lovepets.app.br/', 2),
+  ('marcio-felipe-arquitetura', 'Márcio Felipe Arquitetura', 'Site institucional · arquitetura', 'Projetos de arquitetura e interiores, serviços e contato apresentados em uma experiência editorial.', 'real', '/project-previews/marcio-felipe-arquitetura.jpg', 'Página inicial do site Márcio Felipe Arquitetura', NULL, 'https://marciofelipearquitetura.com.br/', 3)
 ON CONFLICT (slug) DO NOTHING;
+
+-- Bancos já semeados com os cases conceituais: remove o que saiu da vitrine.
+DELETE FROM public.portfolio_projects
+WHERE slug IN (
+  'wl-streetwear', 'pizza-lavras', 'aurele',
+  'hamburgueria-do-gordao', 'serra-alta-imoveis', 'orale-odontologia'
+);

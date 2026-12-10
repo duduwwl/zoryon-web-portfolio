@@ -40,8 +40,8 @@ const data: ServicePageData = {
     { href: '/landing-pages', label: 'Landing pages', text: 'Dê foco a campanhas e oportunidades de contato.' },
   ],
   projectLinks: [
-    { href: '/projetos/orale-odontologia', label: 'Oracle Odontologia', status: 'Projeto conceitual' },
-    { href: '/projetos/pizza-lavras', label: 'Pizza Lavras', status: 'Projeto conceitual' },
+    { href: 'https://lovepets.app.br/', label: 'Love Pets', status: 'Projeto real' },
+    { href: '/projetos/casa-dos-fios', label: 'Mundix Aviamentos', status: 'Projeto real' },
   ],
   breadcrumbParent: { href: '/criacao-de-sites', label: 'Criação de sites' },
   areaServed: 'Lavras, MG',

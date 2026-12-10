@@ -4,14 +4,10 @@ Portfólio profissional da Zoryon Web com projetos completos de sites, lojas vir
 
 ## Projetos disponíveis
 
-- Daniel’s Barber
-- WL Streetwear
 - Mundix Aviamentos
-- Pizza Lavras
-- Auréle
-- Hamburgueria Na Brasa
-- Serra Alta Imóveis
-- Oralé Odontologia
+- Love Pets
+- Márcio Felipe Arquitetura
+- Daniel’s Barber (arquivado, fora da vitrine)
 
 Cada projeto pode ser explorado dentro do portfólio em visualização para computador, tablet e celular. As demonstrações incluem suas páginas e interações próprias.
 

@@ -33,8 +33,8 @@ const data: ServicePageData = {
     { href: '/criacao-de-sites-lavras', label: 'Sites em Lavras/MG', text: 'Atendimento local para negócios da cidade e região.' },
   ],
   projectLinks: [
-    { href: '/projetos/serra-alta-imoveis', label: 'Serra Alta Imóveis', status: 'Projeto conceitual' },
-    { href: '/projetos/orale-odontologia', label: 'Oracle Odontologia', status: 'Projeto conceitual' },
+    { href: 'https://marciofelipearquitetura.com.br/', label: 'Márcio Felipe Arquitetura', status: 'Projeto real' },
+    { href: '/projetos/casa-dos-fios', label: 'Mundix Aviamentos', status: 'Projeto real' },
   ],
   ctaMessage: 'Olá, Zoryon Web! Quero conversar sobre uma landing page para minha campanha.',
 };

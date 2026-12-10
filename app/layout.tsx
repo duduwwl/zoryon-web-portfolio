@@ -1,12 +1,10 @@
 import type { Metadata } from 'next';
-import './globals.css';
-import './brand-refinements.css';
+import './zoryon-2026.css';
 import './zoryon.css';
-import './watermelon-zoryon.css';
 
 const siteUrl = 'https://zoryonweb.com.br/';
-const siteTitle = 'Zoryon Web | Criação de Sites Profissionais';
-const siteDescription = 'Criação de sites profissionais, modernos, rápidos e responsivos para empresas. Transforme sua presença digital com a Zoryon Web.';
+const siteTitle = 'Zoryon Web | Sites, lojas virtuais, apps e SaaS em Lavras-MG';
+const siteDescription = 'Estúdio de web em Lavras-MG: sites institucionais, lojas virtuais, landing pages, sistemas com agendamento e painel, apps e SaaS sob medida. Atendimento remoto em todo o Brasil.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -40,7 +38,7 @@ export const metadata: Metadata = {
 
 const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': ['Organization', 'ProfessionalService', 'LocalBusiness'],
   '@id': `${siteUrl}#organization`,
   name: 'Zoryon Web',
   url: siteUrl,
@@ -49,7 +47,22 @@ const organizationSchema = {
   description: siteDescription,
   telephone: '+55-35-98425-9797',
   sameAs: ['https://instagram.com/zoryonweb'],
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Lavras',
+    addressRegion: 'MG',
+    addressCountry: 'BR',
+  },
   areaServed: { '@type': 'Country', name: 'Brasil' },
+  knowsLanguage: 'pt-BR',
+  makesOffer: [
+    'Criação de sites institucionais',
+    'Lojas virtuais e catálogos',
+    'Landing pages',
+    'Sistemas com agendamento e painel',
+    'Apps, SaaS e software sob medida',
+  ].map((nome) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: nome } })),
 };
 
 const websiteSchema = {
@@ -71,6 +84,12 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap"
+        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, websiteSchema]).replace(/</g, '\\u003c') }} />
       </head>
       <body>{children}</body>

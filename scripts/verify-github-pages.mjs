@@ -25,11 +25,7 @@ for (const required of [
   '.nojekyll',
   '404.html',
   'originais/daniels-barber/index.html',
-  'originais/wl-streetwear/index.html',
   'originais/casa-dos-fios/index.html',
-  'originais/pizza-lavras/index.html',
-  'originais/aurele/index.html',
-  'originais/hamburgueria-do-gordao/index.html',
 ]) {
   try { await access(join(outputDirectory, required)); } catch { failures.push(`Arquivo obrigatório ausente: ${required}`); }
 }

@@ -34,7 +34,7 @@ const data: ServicePageData = {
   ],
   projectLinks: [
     { href: '/projetos/casa-dos-fios', label: 'Mundix Aviamentos', status: 'Projeto real' },
-    { href: '/projetos/wl-streetwear', label: 'WL Streetwear', status: 'Projeto conceitual' },
+    { href: 'https://lovepets.app.br/', label: 'Love Pets', status: 'Projeto real' },
   ],
   ctaMessage: 'Olá, Zoryon Web! Quero conversar sobre uma loja virtual.',
 };

@@ -6,24 +6,7 @@ import { ArrowLeft, ArrowUpRight, Monitor, Smartphone, Tablet } from 'lucide-rea
 type Page = { label: string; path: string; slug?: string };
 const originals: Record<string, Page[]> = {
   'daniels-barber': [{label:'Início',path:'index.html'},{label:'Agendamento',path:'agendar/index.html'},{label:'Gerência (demo)',path:'gerencia/index.html'}],
-  'wl-streetwear': [
-    {label:'Início',path:'index.html',slug:'inicio'},
-    {label:'Coleção completa',path:'colecao.html',slug:'colecao'},
-    {label:'Página de produto',path:'produtos/basic-black.html',slug:'produtos'},
-    {label:'Checkout',path:'pagamento.html',slug:'checkout'},
-    {label:'Gerência (demo)',path:'gerencia.html',slug:'gerencia'},
-  ],
   'casa-dos-fios': [{label:'Início',path:'index.html'},{label:'Catálogo completo',path:'produtos.html'},{label:'Carrinho e checkout',path:'checkout.html'}],
-  'pizza-lavras': [{label:'Início',path:'index.html'},{label:'Cardápio completo',path:'pizzas.html'},{label:'Gerência (demo)',path:'admin.html?demo=1'}],
-  aurele: [
-    {label:'Início',path:'index.html'},
-    {label:'Coleção completa',path:'index.html#colecao'},
-    {label:'Sacola',path:'index.html#sacola'},
-    {label:'Checkout',path:'index.html#checkout'},
-    {label:'Minha conta',path:'index.html#conta'},
-    {label:'Gerência (demo)',path:'index.html#admin'},
-  ],
-  'hamburgueria-do-gordao': [{label:'Início',path:'index.html'},{label:'Cardápio completo',path:'cardapio.html'}],
 };
 
 export default function OriginalSiteViewer({slug,title,initialPage,pageOptions,native=false}:{slug:string;title:string;initialPage?:string;pageOptions?:Page[];native?:boolean}) {

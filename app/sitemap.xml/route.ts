@@ -1,3 +1,5 @@
+import { projetos } from '@/lib/projetos';
+
 const origin = 'https://zoryonweb.com.br';
 
 const paths = [
@@ -7,14 +9,9 @@ const paths = [
   '/lojas-virtuais',
   '/landing-pages',
   '/projetos',
-  '/projetos/wl-streetwear',
   '/projetos/casa-dos-fios',
-  '/projetos/pizza-lavras',
-  '/projetos/aurele',
-  '/projetos/hamburgueria-do-gordao',
-  '/projetos/serra-alta-imoveis',
-  '/projetos/orale-odontologia',
-] as const;
+  ...projetos.map((projeto) => `/projetos/${projeto.slug}`),
+];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths
   .map((path) => `  <url><loc>${origin}${path}</loc></url>`)

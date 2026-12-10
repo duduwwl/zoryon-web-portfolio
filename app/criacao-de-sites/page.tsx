@@ -33,8 +33,8 @@ const data: ServicePageData = {
     { href: '/landing-pages', label: 'Landing pages', text: 'Páginas focadas em campanhas e geração de contatos.' },
   ],
   projectLinks: [
-    { href: '/projetos/orale-odontologia', label: 'Oracle Odontologia', status: 'Projeto conceitual' },
-    { href: '/projetos/serra-alta-imoveis', label: 'Serra Alta Imóveis', status: 'Projeto conceitual' },
+    { href: 'https://lovepets.app.br/', label: 'Love Pets', status: 'Projeto real' },
+    { href: 'https://marciofelipearquitetura.com.br/', label: 'Márcio Felipe Arquitetura', status: 'Projeto real' },
   ],
   ctaMessage: 'Olá, Zoryon Web! Quero conversar sobre a criação de um site profissional.',
 };

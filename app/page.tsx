@@ -1,8 +1,5 @@
-import { HomeExperience } from '../components/WatermelonZoryon';
-import { getPortfolioProjects } from '../lib/database';
+import { Home } from '../components/Zoryon2026';
 
-export const dynamic = 'force-dynamic';
-
-export default async function Home() {
-  return <HomeExperience projects={await getPortfolioProjects()} />;
+export default function Page() {
+  return <Home />;
 }

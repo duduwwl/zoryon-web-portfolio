@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { ArrowRight, ArrowUpRight, Check, MessageCircle } from 'lucide-react';
-import { SiteFooter, SiteHeader } from './ZoryonSite';
+import { Barra, Rodape } from './Zoryon2026';
+import FormularioContato from './FormularioContato';
+import Revela from './Revela';
 
 const origin = 'https://zoryonweb.com.br';
 
@@ -65,45 +66,131 @@ function structuredData(data: ServicePageData) {
 export default function ServicePage({ data }: { data: ServicePageData }) {
   const whatsapp = `https://wa.me/5535984259797?text=${encodeURIComponent(data.ctaMessage)}`;
   return (
-    <main className="zw-site wm-site wm-service-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(data) }} />
-      <SiteHeader active="service" />
-      <div className="wm-service-hero">
-        <div className="wm-dot-grid" aria-hidden="true" />
-        <nav className="wm-breadcrumb" aria-label="Você está aqui">
-          <a href="/">Início</a><span aria-hidden="true">/</span>
-          {data.breadcrumbParent && <><a href={data.breadcrumbParent.href}>{data.breadcrumbParent.label}</a><span aria-hidden="true">/</span></>}
-          <span aria-current="page">{data.heading}</span>
-        </nav>
-        <div className="wm-service-hero-grid">
-          <div><span className="wm-badge">{data.eyebrow}</span><h1>{data.heading}</h1></div>
-          <div className="wm-service-hero-aside"><p>{data.lead}</p><a className="wm-button wm-button-primary" href={whatsapp} target="_blank" rel="noopener noreferrer">Conversar sobre o projeto <ArrowUpRight size={17} aria-hidden="true" /></a><small>Lavras/MG · Atendimento remoto</small></div>
+    <>
+      <Barra ativo="servico" />
+      <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(data) }} />
+
+        <div className="quadro servico-topo">
+          <nav className="trilha" aria-label="Você está aqui">
+            <a href="/">Início</a>
+            <span aria-hidden="true">/</span>
+            {data.breadcrumbParent && (
+              <>
+                <a href={data.breadcrumbParent.href}>{data.breadcrumbParent.label}</a>
+                <span aria-hidden="true">/</span>
+              </>
+            )}
+            <span aria-current="page">{data.heading}</span>
+          </nav>
+          <h1 className="entra">{data.heading}</h1>
+          <p className="servico-lead entra">{data.lead}</p>
+          <a className="acao entra" href={whatsapp} target="_blank" rel="noopener noreferrer">
+            Conversar sobre o projeto
+          </a>
         </div>
-      </div>
 
-      <section className="wm-section wm-service-intro" aria-labelledby="wm-service-intro-title">
-        <span className="wm-eyebrow">01 / VISÃO GERAL</span>
-        <div><h2 id="wm-service-intro-title">{data.introHeading}</h2>{data.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-      </section>
+        <section className="secao quadro case-texto" aria-labelledby="servico-visao">
+          <h2 className="entra" id="servico-visao">
+            {data.introHeading}
+          </h2>
+          <div className="entra">
+            {data.intro.map((paragrafo) => (
+              <p key={paragrafo}>{paragrafo}</p>
+            ))}
+          </div>
+        </section>
 
-      <section className="wm-section wm-service-highlights" aria-labelledby="wm-service-highlights-title">
-        <div className="wm-section-heading"><span className="wm-eyebrow">02 / O QUE FAZ PARTE</span><h2 id="wm-service-highlights-title">Estrutura pensada para o seu negócio.</h2></div>
-        <div className="wm-service-grid">{data.highlights.map((item, index) => <article className="wm-service-card" key={item.title}><span className="wm-corner wm-corner-tl" aria-hidden="true" /><span className="wm-corner wm-corner-tr" aria-hidden="true" /><span className="wm-corner wm-corner-bl" aria-hidden="true" /><span className="wm-corner wm-corner-br" aria-hidden="true" /><div className="wm-service-top"><Check size={25} strokeWidth={1.5} aria-hidden="true" /><span>{String(index + 1).padStart(2, '0')}</span></div><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
-      </section>
+        <section className="secao quadro" aria-labelledby="servico-partes">
+          <div className="servicos">
+            <h2 className="entra" id="servico-partes">
+              O que faz parte
+            </h2>
+            {data.highlights.map((item) => (
+              <div className="servicos-coluna entra" key={item.title}>
+                <b>{item.title}</b>
+                <p>{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      <section className="wm-section wm-service-process" aria-labelledby="wm-service-process-title">
-        <div className="wm-section-heading"><span className="wm-eyebrow">03 / PROCESSO</span><h2 id="wm-service-process-title">{data.processHeading}</h2></div>
-        <ol className="wm-service-steps">{data.process.map((step, index) => <li key={step.title}><span>{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p><ArrowRight size={18} aria-hidden="true" /></li>)}</ol>
-      </section>
+        <section className="secao quadro" aria-labelledby="servico-processo">
+          <div className="processo">
+            <h2 className="entra" id="servico-processo">
+              {data.processHeading}
+            </h2>
+            {data.process.map((etapa) => (
+              <p className="entra" key={etapa.title}>
+                <b>{etapa.title}.</b> {etapa.text}
+              </p>
+            ))}
+          </div>
+        </section>
 
-      <section className="wm-section wm-service-audience" aria-labelledby="wm-service-audience-title"><span className="wm-eyebrow">04 / APLICAÇÕES</span><div><h2 id="wm-service-audience-title">{data.audienceHeading}</h2><p>{data.audience}</p></div></section>
+        <section className="secao quadro case-texto" aria-labelledby="servico-aplicacoes">
+          <h2 className="entra" id="servico-aplicacoes">
+            {data.audienceHeading}
+          </h2>
+          <div className="entra">
+            <p>{data.audience}</p>
+          </div>
+        </section>
 
-      {data.faq && <section className="wm-section wm-service-faq" aria-labelledby="wm-service-faq-title"><div className="wm-section-heading"><span className="wm-eyebrow">05 / PERGUNTAS FREQUENTES</span><h2 id="wm-service-faq-title">Dúvidas antes de começar?</h2></div><div>{data.faq.map(({ question, answer }) => <article key={question}><h3>{question}</h3><p>{answer}</p></article>)}</div></section>}
+        {data.faq && (
+          <section className="secao quadro case-texto" aria-labelledby="servico-faq">
+            <h2 className="entra" id="servico-faq">
+              Dúvidas antes de começar
+            </h2>
+            <div className="entra">
+              {data.faq.map(({ question, answer }) => (
+                <div key={question}>
+                  <h3>{question}</h3>
+                  <p>{answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
-      <section className="wm-section wm-service-related" aria-labelledby="wm-service-related-title"><div className="wm-section-heading"><span className="wm-eyebrow">EXPLORE MAIS</span><h2 id="wm-service-related-title">Encontre o formato certo para você.</h2></div><div className="wm-service-related-grid">{data.related.map((item) => <a key={item.href} href={item.href}><span>{item.label}<ArrowUpRight size={18} aria-hidden="true" /></span><p>{item.text}</p></a>)}</div><div className="wm-service-project-links"><p>Veja exemplos no <a href="/projetos">portfólio</a>:</p>{data.projectLinks.map((project) => <a key={project.href} href={project.href}>{project.label}<small>{project.status}</small><ArrowUpRight size={15} aria-hidden="true" /></a>)}</div></section>
+        <section className="secao quadro" aria-labelledby="servico-explore">
+          <div className="clientes">
+            <h2 className="entra" id="servico-explore">
+              Outros formatos
+            </h2>
+            <div className="clientes-lista entra">
+              {data.related.map((item) => (
+                <p key={item.href}>
+                  <a href={item.href}>{item.label}</a> <span className="tipo">{item.text}</span>
+                </p>
+              ))}
+              {data.projectLinks.map((project) => (
+                <p key={project.href}>
+                  <a href={project.href} target={project.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+                    {project.label}
+                  </a>{' '}
+                  <span className="tipo">{project.status}</span>
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <section className="wm-contact" aria-labelledby="wm-service-contact-title"><div className="wm-dot-grid" aria-hidden="true" /><div><span className="wm-eyebrow">VAMOS COMEÇAR</span><h2 id="wm-service-contact-title">Vamos criar um site à altura da sua marca?</h2><p>Conte o que você imagina. Vamos encontrar juntos o formato certo para seu projeto.</p><a className="wm-button wm-button-primary" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" /> Pedir orçamento pelo WhatsApp <ArrowUpRight size={17} aria-hidden="true" /></a></div></section>
-      <SiteFooter />
-    </main>
+        <section className="contato quadro" id="contato" aria-labelledby="servico-contato">
+          <h2 className="entra" id="servico-contato">
+            Conte o que você precisa
+          </h2>
+          <FormularioContato />
+          <div className="contato-diretos">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+              WhatsApp (35) 98425-9797
+            </a>
+            <span>Lavras/MG · atendimento remoto em todo o Brasil</span>
+          </div>
+        </section>
+      </main>
+      <Rodape />
+      <Revela />
+    </>
   );
 }

@@ -70,9 +70,8 @@ export function PortfolioImage({
   project: PortfolioProject;
   priority?: boolean;
 }) {
-  const isStreetwear = project.slug === 'wl-streetwear';
   return (
-    <span className={`zw-cover ${isStreetwear ? 'zw-cover-wl' : ''}`}>
+    <span className="zw-cover">
       <span className="zw-cover-bar" aria-hidden="true">
         <span className="zw-cover-dots">
           <i />

@@ -26,8 +26,8 @@ import {
 import type { PortfolioProject } from '../lib/portfolio';
 
 const rotatingWords = ['marcas', 'negócios', 'ideias', 'pessoas'] as const;
-const heroProjectSlugs = ['wl-streetwear', 'orale-odontologia', 'pizza-lavras', 'hamburgueria-do-gordao', 'love-pets', 'casa-dos-fios', 'marcio-felipe-arquitetura'];
-const selectedProjectSlugs = ['love-pets', 'marcio-felipe-arquitetura', 'wl-streetwear', 'casa-dos-fios', 'aurele'];
+const heroProjectSlugs = ['love-pets', 'casa-dos-fios', 'marcio-felipe-arquitetura'];
+const selectedProjectSlugs = ['love-pets', 'marcio-felipe-arquitetura', 'casa-dos-fios'];
 const services = [
   {
     icon: LayoutTemplate,
@@ -215,7 +215,7 @@ function Hero({ projects }: { projects: PortfolioProject[] }) {
         </motion.div>
         <motion.div variants={heroItem} className="wm-proof">
           <span className="wm-proof-line" />
-          PROJETOS REAIS E CONCEITUAIS, IDENTIFICADOS COM CLAREZA
+          PROJETOS REAIS, NO AR, PARA EMPRESAS DE VERDADE
           <span className="wm-proof-line" />
         </motion.div>
       </motion.div>
@@ -224,13 +224,13 @@ function Hero({ projects }: { projects: PortfolioProject[] }) {
         {heroProjects.map((project, index) => (
           <motion.a
             key={project.slug}
-            className={`wm-collage-card wm-collage-card-${index}`}
-            href={`/projetos/${project.slug}`}
+            className={`wm-collage-card wm-collage-card-${index + 4}`}
+            href={project.externalUrl ?? `/projetos/${project.slug}`}
             aria-label={`Explorar ${project.title}`}
             variants={imageItem}
             whileHover={{ scale: 1.05, zIndex: 50, transition: { duration: 0.4 } }}
           >
-            <Frame project={project} priority={index >= 4} />
+            <Frame project={project} priority={index === 0} />
           </motion.a>
         ))}
       </motion.div>
