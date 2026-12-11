@@ -1,7 +1,7 @@
 /* Abertura com a logo da Zoryon Web se formando. Tudo em CSS, sem depender do JS. */
 .intro {
   position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center;
-  background: #03050a; pointer-events: none;
+  background: #030612; pointer-events: none;
   animation: intro-sai 0.7s var(--sai-forte) 2.5s forwards;
 }
 .intro__marca { display: grid; justify-items: center; gap: 22px; animation: intro-encolhe 0.7s var(--sai-forte) 2.4s forwards; }
@@ -13,8 +13,8 @@
 }
 .intro__nome { display: flex; font: 600 clamp(18px, 3.4vw, 30px) / 1 var(--f-texto); letter-spacing: 0.32em; color: #f5f7ff; margin: 0; }
 .intro__nome span { opacity: 0; transform: translateY(14px); filter: blur(6px); animation: intro-letra 0.55s var(--sai-forte) forwards; animation-delay: calc(1.15s + var(--i) * 55ms); }
-.intro__web { background: linear-gradient(90deg, #1268ff, #7a2cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.intro__linha { width: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #23d9ff, #7a2cff); animation: intro-linha 0.6s var(--sai-forte) 1.8s forwards; }
+.intro__web { background: linear-gradient(90deg, #007bfd, #543efd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.intro__linha { width: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #27f6fa, #543efd); animation: intro-linha 0.6s var(--sai-forte) 1.8s forwards; }
 
 @keyframes intro-traco { to { stroke-dashoffset: 0; } }
 @keyframes intro-enche { to { fill-opacity: 1; } }

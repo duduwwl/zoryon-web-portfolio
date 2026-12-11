@@ -34,7 +34,7 @@ const tipoDoProjeto = (projeto: Projeto) =>
 export const projetosTela: ProjetoTela[] = projetos.map((projeto) => ({
   nome: projeto.nome,
   slug: projeto.slug,
-  cor: CORES[projeto.slug] ?? '#1268ff',
+  cor: CORES[projeto.slug] ?? '#007bfd',
   tipo: tipoDoProjeto(projeto),
   ramo: projeto.segmento,
   ano: projeto.cidade,

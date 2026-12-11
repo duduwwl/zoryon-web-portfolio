@@ -84,13 +84,13 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#03050a" />
+        <meta name="theme-color" content="#030612" />
         {/* Primeira pintura: tema, se há mesa (WebGL2) e abertura, e a cor de fundo da primeira tela.
             Se o JS não subir em 4 s, as classes caem e a página aparece inteira, estática. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var d=document.documentElement,q=new URLSearchParams(location.search);
-var marca='#1268ff';
+var marca='#007bfd';
 var home=location.pathname==='/'||location.pathname==='/index.html';
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('entra');
 var mesa=!matchMedia('(prefers-reduced-motion: reduce)').matches&&'WebGL2RenderingContext' in window&&home;
@@ -98,7 +98,7 @@ var abre=false; // a abertura agora é a logo da Zoryon (components/blip/Intro.t
 window.__comMesa=mesa;
 if(mesa)d.classList.add('com-mesa');
 if(abre)d.classList.add('abrindo');
-if(home)d.style.backgroundColor=abre?'#03050a':marca;
+if(home)d.style.backgroundColor=abre?'#030612':marca;
 setTimeout(function(){if(window.__siteVivo)return;d.classList.remove('com-mesa','abrindo','entra');if(home)d.style.backgroundColor=marca;},4000);})();`,
           }}
         />

@@ -7,10 +7,10 @@ export default function Intro() {
         <svg className="intro__z" viewBox="0 0 120 100">
           <defs>
             <linearGradient id="intro-grad" x1="10" y1="10" x2="110" y2="90" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#23d9ff" />
-              <stop offset="0.45" stopColor="#1268ff" />
-              <stop offset="0.75" stopColor="#7a2cff" />
-              <stop offset="1" stopColor="#d629ff" />
+              <stop stopColor="#27f6fa" />
+              <stop offset="0.45" stopColor="#007bfd" />
+              <stop offset="0.75" stopColor="#543efd" />
+              <stop offset="1" stopColor="#b117fc" />
             </linearGradient>
           </defs>
           <path

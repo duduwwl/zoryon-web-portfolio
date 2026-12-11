@@ -47,13 +47,13 @@ export default function HomeBlip() {
           <svg className="barra__logo" viewBox="0 0 120 120" aria-hidden="true">
             <defs>
               <linearGradient id="barra-grad" x1="20" y1="25" x2="100" y2="95" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#23d9ff" />
-                <stop offset="0.45" stopColor="#1268ff" />
-                <stop offset="0.75" stopColor="#7a2cff" />
-                <stop offset="1" stopColor="#d629ff" />
+                <stop stopColor="#27f6fa" />
+                <stop offset="0.45" stopColor="#007bfd" />
+                <stop offset="0.75" stopColor="#543efd" />
+                <stop offset="1" stopColor="#b117fc" />
               </linearGradient>
             </defs>
-            <circle cx="60" cy="60" r="58" fill="#03050a" stroke="url(#barra-grad)" strokeWidth="3" />
+            <circle cx="60" cy="60" r="58" fill="#030612" stroke="url(#barra-grad)" strokeWidth="3" />
             <path fill="url(#barra-grad)" d="M42 34 H96 L57 75 H98 L88 88 H24 L63 47 H31 Z" />
           </svg>
         </a>

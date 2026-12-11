@@ -56,3 +56,7 @@
 @media (hover: hover) { .barra__marca:hover .barra__logo { transform: rotate(-8deg) scale(1.06); } }
 @media (max-width: 760px) { .barra__logo { width: 42px; height: 42px; } }
 .rodape__logo { border-radius: 50%; object-fit: cover; }
+
+/* botões cheios com o degradê da logo */
+.pilula--cheia, .orcamento__enviar { background: linear-gradient(100deg, #009efd, #543efd 60%, #b117fc); color: #fff; }
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { border-color: #543efd; }

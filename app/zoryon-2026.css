@@ -3,15 +3,15 @@
 
 :root {
   /* Paleta da marca, mantida */
-  --bg: #03050a;
+  --bg: #030612;
   --surface: #0a1020;
   --surface-2: #121a2e;
   --ink: #f5f7ff;
   --muted: #9aa3b8;
-  --accent: #1268ff;
-  --cyan: #23d9ff;
-  --violet: #7a2cff;
-  --magenta: #d629ff;
+  --accent: #007bfd;
+  --cyan: #27f6fa;
+  --violet: #543efd;
+  --magenta: #b117fc;
   --marca-grad: linear-gradient(135deg, var(--cyan), var(--accent) 42%, var(--violet) 72%, var(--magenta));
 
   /* Cinco degraus de tipo, nada fora deles */
