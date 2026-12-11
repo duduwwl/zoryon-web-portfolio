@@ -1,3 +1,5 @@
+import '../zoryon-2026.css';
+import '../zoryon.css';
 import type { Metadata } from 'next';
 import { Barra, Rodape } from '../../components/Zoryon2026';
 import GradeProjetos from '../../components/GradeProjetos';
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
+    <div className="z26">
       <Barra ativo="projetos" />
       <main className="quadro secao">
         <h1 className="titulo-secao entra" style={{ marginBottom: '56px' }}>
@@ -30,6 +32,6 @@ export default function Page() {
       </main>
       <Rodape />
       <Revela />
-    </>
+    </div>
   );
 }

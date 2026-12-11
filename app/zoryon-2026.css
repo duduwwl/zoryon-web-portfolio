@@ -12,7 +12,7 @@
   --cyan: #23d9ff;
   --violet: #7a2cff;
   --magenta: #d629ff;
-  --marca: linear-gradient(135deg, var(--cyan), var(--accent) 42%, var(--violet) 72%, var(--magenta));
+  --marca-grad: linear-gradient(135deg, var(--cyan), var(--accent) 42%, var(--violet) 72%, var(--magenta));
 
   /* Cinco degraus de tipo, nada fora deles */
   --t-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
@@ -30,40 +30,40 @@
   :root { --margem: 20px; --entre-secoes: 72px; }
 }
 
-* { box-sizing: border-box; }
+.z26 *, .z26 *::before, .z26 *::after { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
+.z26 { scroll-behavior: smooth; }
 
-body {
+/* As páginas internas (projetos, cases, serviços) vivem dentro de .z26: assim a home nova,
+   que é desenhada pela mesa em WebGL, não leva fundo nem fonte daqui. */
+.z26 {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Hanken Grotesk', system-ui, -apple-system, Segoe UI, sans-serif;
+  font-family: 'Archivo Variable', 'Archivo', system-ui, -apple-system, Segoe UI, sans-serif;
   font-size: var(--t-body);
   line-height: 1.45;
   letter-spacing: -0.005em;
   overflow-x: clip;
+  min-height: 100vh;
 }
 
-a { color: inherit; text-decoration: none; }
-img { display: block; max-width: 100%; height: auto; }
+.z26 a { color: inherit; text-decoration: none; }
+.z26 img { display: block; max-width: 100%; height: auto; }
 
-h1, h2, h3 {
+.z26 h1, .z26 h2, .z26 h3 {
   margin: 0;
   font-weight: 500;
   letter-spacing: -0.05em;
   line-height: 0.9;
 }
 
-:focus-visible {
+.z26 :focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 3px;
 }
 
-::selection { background: var(--accent); color: #fff; }
+.z26 ::selection { background: var(--accent); color: #fff; }
 
 .sr-only {
   position: absolute;
@@ -206,7 +206,7 @@ h1, h2, h3 {
 }
 .anel:hover .anel-quadro { opacity: 0.45; }
 .anel .anel-quadro:hover,
-.anel .anel-quadro:focus-visible {
+.anel .anel-quadro.z26 :focus-visible {
   opacity: 1;
   transform: translate(-50%, -50%) rotate(var(--giro)) scale(1.08);
   z-index: 5;
@@ -486,7 +486,7 @@ h1, h2, h3 {
   min-height: 300px;
   display: grid;
   align-content: space-between;
-  background: var(--marca);
+  background: var(--marca-grad);
   color: #fff;
 }
 .rodape .convite span { font-size: var(--t-head); max-width: 12ch; }
@@ -568,8 +568,8 @@ h1, h2, h3 {
 
 /* ---------- Movimento ---------- */
 
-.entra { opacity: 0; transform: translateY(24px); }
-.entra.visivel {
+body .entra { opacity: 0; transform: translateY(24px); }
+body .entra.visivel {
   opacity: 1;
   transform: none;
   transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -585,8 +585,8 @@ h1, h2, h3 {
 @keyframes sobe { to { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .entra { opacity: 1; transform: none; transition: none; }
+  .z26 { scroll-behavior: auto; }
+  body .entra { opacity: 1; transform: none; transition: none; }
   .hero h1 .linha span { transform: none; animation: none; }
   .anel-quadro, .acao, .filtro button { transition: none; }
 }

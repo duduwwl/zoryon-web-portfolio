@@ -1,0 +1,56 @@
+/* Orçamento: formulário que monta a mensagem do WhatsApp. Fundo papel, textos em tinta. */
+.orcamento { background: var(--papel); color: var(--tinta); padding: calc(140 * var(--su)) var(--margem); }
+.orcamento__dentro { max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.6fr; gap: calc(64 * var(--su)); align-items: start; }
+.orcamento__topo { display: grid; gap: 20px; justify-items: start; }
+.orcamento__apoio { font-size: 18px; line-height: 1.5; max-width: 34ch; }
+.orcamento__form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+.campo { display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
+.campo--largo { grid-column: 1 / -1; }
+.campo input, .campo select, .campo textarea {
+  font: inherit; font-weight: 400; font-size: 16px; color: var(--tinta);
+  background: var(--claro); border: 1.5px solid color-mix(in srgb, var(--tinta) 18%, transparent);
+  border-radius: 12px; padding: 13px 14px; width: 100%; min-width: 0;
+  transition: border-color 0.2s var(--sai), box-shadow 0.2s var(--sai);
+}
+.campo textarea { resize: vertical; min-height: 110px; }
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible {
+  outline: none; border-color: var(--marca); box-shadow: 0 0 0 3px color-mix(in srgb, var(--marca) 30%, transparent);
+}
+.orcamento__fim { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.orcamento__erro { color: #c0262d; font-size: 14px; min-height: 1em; }
+.orcamento__enviar { cursor: pointer; border: 0; }
+
+@media (max-width: 900px) {
+  .orcamento__dentro { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .orcamento__form { grid-template-columns: 1fr; }
+  .orcamento__enviar { width: 100%; justify-content: center; }
+}
+
+/* Entradas na rolagem: textos e imagens se formam ao chegar na tela (Runtime marca .revela e .is-vista). */
+.entra .revela { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+.entra .revela.is-vista {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 0.8s var(--sai), transform 0.9s var(--sai-forte), filter 0.8s var(--sai);
+  transition-delay: calc(var(--atraso, 0) * 70ms);
+}
+.entra .revela-palavras .palavra { display: inline-block; opacity: 0; transform: translateY(0.6em); filter: blur(4px); }
+.entra .revela-palavras.is-vista .palavra {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 0.6s var(--sai), transform 0.7s var(--sai-forte), filter 0.6s var(--sai);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+.entra .revela-foto { clip-path: inset(12% 12% 12% 12% round 18px); opacity: 0; }
+.entra .revela-foto.is-vista {
+  clip-path: inset(0 0 0 0 round 0); opacity: 1;
+  transition: clip-path 1s var(--sai-forte), opacity 0.6s var(--sai);
+}
+@media (prefers-reduced-motion: reduce) {
+  .revela, .revela-palavras .palavra, .revela-foto { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+}
+
+/* Logo da marca na barra e no rodapé: o círculo do logo original */
+.barra__marca { display: inline-flex; align-items: center; gap: 10px; }
+.barra__logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex: none; }
+.rodape__logo { border-radius: 50%; object-fit: cover; }

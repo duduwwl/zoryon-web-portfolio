@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import './zoryon-2026.css';
-import './zoryon.css';
+
+
 
 const siteUrl = 'https://zoryonweb.com.br/';
 const siteTitle = 'Zoryon Web | Sites, lojas virtuais, apps e SaaS em Lavras-MG';
@@ -82,13 +82,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap"
+        <meta name="theme-color" content="#03050a" />
+        {/* Primeira pintura: tema, se há mesa (WebGL2) e abertura, e a cor de fundo da primeira tela.
+            Se o JS não subir em 4 s, as classes caem e a página aparece inteira, estática. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=document.documentElement,q=new URLSearchParams(location.search);
+var marca='#1268ff';
+var home=location.pathname==='/'||location.pathname==='/index.html';
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('entra');
+var mesa=!matchMedia('(prefers-reduced-motion: reduce)').matches&&'WebGL2RenderingContext' in window&&home;
+var abre=false; // a abertura agora é a logo da Zoryon (components/blip/Intro.tsx)
+window.__comMesa=mesa;
+if(mesa)d.classList.add('com-mesa');
+if(abre)d.classList.add('abrindo');
+if(home)d.style.backgroundColor=abre?'#03050a':marca;
+setTimeout(function(){if(window.__siteVivo)return;d.classList.remove('com-mesa','abrindo','entra');if(home)d.style.backgroundColor=marca;},4000);})();`,
+          }}
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, websiteSchema]).replace(/</g, '\\u003c') }} />
       </head>

@@ -1,3 +1,5 @@
+import '../zoryon-2026.css';
+import '../zoryon.css';
 import ServicePage, { serviceMetadata, type ServicePageData } from '../../components/ServicePage';
 
 const data: ServicePageData = {

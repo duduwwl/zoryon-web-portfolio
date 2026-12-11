@@ -1,5 +1,6 @@
-import { Home } from '../components/Zoryon2026';
+import './blip/site.css';
+import HomeBlip from '../components/blip/Home';
 
 export default function Page() {
-  return <Home />;
+  return <HomeBlip />;
 }

@@ -1,3 +1,5 @@
+import '../../../zoryon-2026.css';
+import '../../../zoryon.css';
 import type { Metadata } from 'next';
 import { demoProjects, getDemoProject } from '@/lib/demo-projects';
 import { getProjeto, projetos } from '@/lib/projetos';

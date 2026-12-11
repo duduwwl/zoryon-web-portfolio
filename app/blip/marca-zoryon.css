@@ -1,0 +1,8 @@
+/* A paleta da Zoryon Web nos papéis da folha: trocar a marca é trocar quatro valores.
+   marca = azul da marca, tinta = preto da marca, papel = branco azulado, claro = branco. */
+:root {
+  --marca: #1268ff;
+  --tinta: #03050a;
+  --papel: #f5f7ff;
+  --claro: #ffffff;
+}

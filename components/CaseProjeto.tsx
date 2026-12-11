@@ -16,7 +16,7 @@ export default function CaseProjeto({ projeto }: { projeto: Projeto }) {
   };
 
   return (
-    <>
+    <div className="z26">
       <Barra ativo="projetos" />
       <main className="quadro">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dados) }} />
@@ -115,6 +115,6 @@ export default function CaseProjeto({ projeto }: { projeto: Projeto }) {
       </main>
       <Rodape />
       <Revela />
-    </>
+    </div>
   );
 }

@@ -1,0 +1,18 @@
+/* Folha única da home nova. Ligada no layout, nunca importada por um módulo de JS. */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/geist-mono';
+@import './tokens.css';
+@import './marca-zoryon.css';
+@import './base.css';
+@import './abertura.css';
+@import './barra.css';
+@import './hero.css';
+@import './servicos.css';
+@import './trabalhos.css';
+@import './manifesto.css';
+@import './processo.css';
+@import './depoimentos.css';
+@import './duvidas.css';
+@import './rodape.css';
+@import './orcamento.css';
+@import './intro.css';

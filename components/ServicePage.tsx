@@ -66,7 +66,7 @@ function structuredData(data: ServicePageData) {
 export default function ServicePage({ data }: { data: ServicePageData }) {
   const whatsapp = `https://wa.me/5535984259797?text=${encodeURIComponent(data.ctaMessage)}`;
   return (
-    <>
+    <div className="z26">
       <Barra ativo="servico" />
       <main>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(data) }} />
@@ -191,6 +191,6 @@ export default function ServicePage({ data }: { data: ServicePageData }) {
       </main>
       <Rodape />
       <Revela />
-    </>
+    </div>
   );
 }
