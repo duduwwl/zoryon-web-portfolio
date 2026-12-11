@@ -17,6 +17,7 @@ export function trabalhos() {
 
   for (const [i, botao] of botoes.entries()) {
     botao.addEventListener('click', () => {
+      if (botao.tagName === 'A') return; // a linha é um link para o site no ar
       const abrir = botao.getAttribute('aria-expanded') !== 'true';
       mesa?.acordarPor(400); // os fios no canvas acompanham a altura que muda
       for (const [k, outro] of botoes.entries()) {

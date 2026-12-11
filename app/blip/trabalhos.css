@@ -81,3 +81,21 @@
   .trabalhos__foto { width: 100%; margin: 4px 0 16px; }
   .trabalhos__resultado { margin-bottom: 22px; font-size: 19px; }
 }
+
+/* Zoryon: cada linha é link para o site no ar. Tipo e ramo empilhados à direita, nome encolhe com a largura
+   (nunca cortado), seta no lugar do "+". */
+@media (min-width: 761px) {
+  .trabalhos__linha {
+    grid-template-columns: var(--mini) minmax(0, 1fr) minmax(150px, 240px) 22px;
+    grid-template-areas: 'mini nome tipo mais' 'mini nome ramo mais';
+    row-gap: 8px; text-decoration: none;
+  }
+  .trabalhos__mini { grid-area: mini; }
+  .trabalhos__nome { grid-area: nome; font-size: clamp(24px, 4.4cqi, 56px); white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.02; }
+  .trabalhos__tipo { grid-area: tipo; justify-self: end; align-self: end; }
+  .trabalhos__ramo { grid-area: ramo; justify-self: end; align-self: start; white-space: normal; text-align: right; line-height: 1.35; }
+  .trabalhos__mais { grid-area: mais; align-self: center; }
+}
+.trabalhos__mais::before, .trabalhos__mais::after { display: none; }
+.trabalhos__mais .seta { width: 18px; height: 18px; }
+.trabalhos__linha { color: var(--tinta); }

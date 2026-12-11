@@ -168,11 +168,12 @@ export default function HomeBlip() {
             <ol className="trabalhos__lista">
               {projetosTela.map((projeto, i) => (
                 <li className="trabalho" key={projeto.slug} style={{ '--cor': projeto.cor } as React.CSSProperties}>
-                  <button
+                  <a
                     className="trabalhos__linha"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls={`trabalho-${i}`}
+                    href={projeto.url ?? `/projetos/${projeto.slug}`}
+                    target={projeto.url ? '_blank' : undefined}
+                    rel={projeto.url ? 'noopener noreferrer' : undefined}
+                    aria-label={`${projeto.nome}: ${projeto.url ? 'abrir o site no ar' : 'ver o case'}`}
                     data-i={i}
                   >
                     <span className="trabalhos__mini">
@@ -183,27 +184,10 @@ export default function HomeBlip() {
                     <span className="trabalhos__ramo">
                       {projeto.ramo} · {projeto.ano}
                     </span>
-                    <span className="trabalhos__mais" aria-hidden="true" />
-                  </button>
-                  <div className="trabalhos__painel" id={`trabalho-${i}`}>
-                    <div className="trabalhos__painel-dentro">
-                      <span className="trabalhos__foto revela-foto">
-                        <img src={`/casos/${projeto.slug}.webp`} alt="" width={1440} height={900} loading="lazy" decoding="async" />
-                      </span>
-                      <p className="trabalhos__resultado">
-                        {projeto.resultado}{' '}
-                        <a href={`/projetos/${projeto.slug}`}>Ver o case</a>
-                        {projeto.url ? (
-                          <>
-                            {' · '}
-                            <a href={projeto.url} target="_blank" rel="noopener noreferrer">
-                              Abrir o site no ar
-                            </a>
-                          </>
-                        ) : null}
-                      </p>
-                    </div>
-                  </div>
+                    <span className="trabalhos__mais" aria-hidden="true">
+                      <Seta />
+                    </span>
+                  </a>
                 </li>
               ))}
             </ol>

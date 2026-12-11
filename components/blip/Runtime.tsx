@@ -25,7 +25,7 @@ function revelarNaRolagem() {
     el.classList.add('revela-palavras');
     io.observe(el);
   }
-  const blocos = '.manifesto__texto, .servicos__apoio, .trabalhos__apoio, .orcamento__apoio, .orcamento__topo .etiqueta, .servicos__linha, .trabalho, .duvida, .campo, .orcamento__fim, .rodape__pe > *';
+  const blocos = '.manifesto__texto, .servicos__apoio, .trabalhos__apoio, .orcamento__apoio, .orcamento__topo .etiqueta, .servicos__linha, .trabalhos__mini, .duvida, .campo, .orcamento__fim, .rodape__pe > *';
   for (const el of document.querySelectorAll<HTMLElement>(blocos)) {
     const irmaos = el.parentElement ? [...el.parentElement.children] : [];
     el.style.setProperty('--atraso', String(Math.min(irmaos.indexOf(el), 8)));
