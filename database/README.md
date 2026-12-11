@@ -24,3 +24,12 @@ Nunca versione o valor de `DATABASE_URL`.
 `/api/leads` exige um token Firebase App Check válido antes de inserir em `leads`. Essa rota só funciona em deploy com runtime: no export estático (`pages-dist`) ela não é publicada.
 
 O histórico de contatos do Firestore não foi apagado nem importado. Antes de retirar o Firebase, exporte os contatos existentes, importe-os no Neon e confira as contagens.
+
+## 002_orcamentos.sql
+
+Pedidos do formulário de orçamento da home. A tabela é criada pela própria função `api/orcamento.js` no primeiro pedido (os segredos do Neon não saem da Vercel). Para ver os pedidos: painel do Neon (Vercel > Storage > Neon > Open in Neon > SQL Editor):
+
+```sql
+SELECT criado_em, nome, empresa, tipo, prazo, status FROM public.orcamentos ORDER BY criado_em DESC;
+```
+

@@ -20,6 +20,11 @@ export default function Orcamento() {
       return;
     }
     setErro('');
+    // guarda o pedido no banco (Neon) sem segurar o WhatsApp; se falhar, a mensagem segue mesmo assim
+    const pedido = Object.fromEntries(
+      ['nome', 'empresa', 'ramo', 'cidade', 'tipo', 'temSite', 'link', 'prazo', 'detalhes', 'site'].map((k) => [k, v(k)]),
+    );
+    navigator.sendBeacon?.('/api/orcamento', new Blob([JSON.stringify(pedido)], { type: 'application/json' }));
     const linhas = [
       'Olá, Zoryon Web! Quero um orçamento.',
       '',
@@ -102,6 +107,7 @@ export default function Orcamento() {
             <span>O que o site precisa ter?</span>
             <textarea name="detalhes" rows={4} maxLength={600} placeholder="Páginas, agendamento, catálogo, área do cliente..." />
           </label>
+          <input className="so-leitor" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <div className="orcamento__fim campo--largo">
             <p className="orcamento__erro" role="alert">
               {erro}
