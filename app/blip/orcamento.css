@@ -52,5 +52,7 @@
 
 /* Logo da marca na barra e no rodapé: o círculo do logo original */
 .barra__marca { display: inline-flex; align-items: center; gap: 10px; }
-.barra__logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex: none; }
+.barra__logo { width: 48px; height: 48px; flex: none; display: block; filter: drop-shadow(0 4px 14px rgba(3, 5, 10, 0.35)); transition: transform 0.3s var(--sai); }
+@media (hover: hover) { .barra__marca:hover .barra__logo { transform: rotate(-8deg) scale(1.06); } }
+@media (max-width: 760px) { .barra__logo { width: 42px; height: 42px; } }
 .rodape__logo { border-radius: 50%; object-fit: cover; }
